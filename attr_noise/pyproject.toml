@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "attr-noise"
+version = "1.0.0"
+description = "Dataset-independent attribute-level text noise for Vietnamese and English person-search captions"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "PyYAML>=6"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["attr_noise*"]
+
+[tool.setuptools.package-data]
+attr_noise = ["lexicons/*/*.tsv", "lexicons/*/*.yaml"]

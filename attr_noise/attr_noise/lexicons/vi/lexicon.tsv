@@ -1,0 +1,201 @@
+phrase	attr_type	group	is_ambiguous	can_replace	requires_color_word
+áo phông	top	tshirt	0	1	0
+áo thun	top	tshirt	0	1	0
+áo polo	top	tshirt	0	0	0
+áo pull	top	tshirt	0	0	0
+áo sơ mi	top	shirt	0	1	0
+sơ mi	top	shirt	0	0	0
+áo kiểu	top	shirt	0	0	0
+áo khoác	top	jacket	0	1	0
+áo gió	top	jacket	0	1	0
+áo phao	top	jacket	0	0	0
+áo vest	top	jacket	0	0	0
+áo comple	top	jacket	0	0	0
+áo măng tô	top	jacket	0	0	0
+áo da	top	jacket	0	0	0
+áo khoác bò	top	jacket	0	0	0
+áo khoác jean	top	jacket	0	0	0
+áo khoác gió	top	jacket	0	0	0
+áo khoác phao	top	jacket	0	0	0
+áo khoác ngoài	top	jacket	0	0	0
+áo nỉ	top	hoodie	0	1	0
+áo hoodie	top	hoodie	0	1	0
+hoodie	top	hoodie	0	0	0
+áo len	top	sweater	0	1	0
+áo cardigan	top	sweater	0	0	0
+áo gile	top	sweater	0	0	0
+áo ba lỗ	top	sleeveless	0	1	0
+áo sát nách	top	sleeveless	0	1	0
+áo hai dây	top	sleeveless	0	0	0
+áo may ô	top	sleeveless	0	0	0
+áo không tay	top	sleeveless	0	0	0
+áo	top		1	0	0
+quần dài	bottom	long_pants	0	1	0
+quần bò	bottom	long_pants	0	1	0
+quần jean	bottom	long_pants	0	1	0
+quần âu	bottom	long_pants	0	0	0
+quần tây	bottom	long_pants	0	0	0
+quần kaki	bottom	long_pants	0	0	0
+quần vải	bottom	long_pants	0	0	0
+quần legging	bottom	long_pants	0	0	0
+quần bò dài	bottom	long_pants	0	0	0
+quần jean dài	bottom	long_pants	0	0	0
+quần ống rộng	bottom	long_pants	0	0	0
+quần bó	bottom	long_pants	0	0	0
+quần đùi	bottom	shorts	0	1	0
+quần short	bottom	shorts	0	1	0
+quần ngắn	bottom	shorts	0	1	0
+quần cộc	bottom	shorts	0	0	0
+quần bò ngắn	bottom	shorts	0	0	0
+quần jean ngắn	bottom	shorts	0	0	0
+váy	bottom	skirt_dress	0	1	0
+chân váy	bottom	skirt_dress	0	1	0
+váy ngắn	bottom	skirt_dress	0	0	0
+váy dài	bottom	skirt_dress	0	0	0
+đầm	bottom	skirt_dress	0	0	0
+váy liền	bottom	skirt_dress	0	0	0
+quần	bottom		1	0	0
+quần lửng	bottom		1	0	0
+quần ngố	bottom		1	0	0
+quần thể thao	bottom		1	0	0
+giày thể thao	footwear	sneakers	0	1	0
+giày bata	footwear	sneakers	0	0	0
+giày sneaker	footwear	sneakers	0	0	0
+giày vải	footwear	sneakers	0	0	0
+giày da	footwear	dress_shoes	0	1	0
+giày tây	footwear	dress_shoes	0	1	0
+giày lười	footwear	dress_shoes	0	0	0
+giày búp bê	footwear	dress_shoes	0	0	0
+giày bệt	footwear	dress_shoes	0	0	0
+giày cao gót	footwear	dress_shoes	0	0	0
+guốc	footwear	dress_shoes	0	0	0
+bốt	footwear	boots	0	1	0
+giày bốt	footwear	boots	0	1	0
+ủng	footwear	boots	0	0	0
+xăng đan	footwear	sandals	0	1	0
+dép xăng đan	footwear	sandals	0	0	0
+dép quai hậu	footwear	sandals	0	1	0
+dép lê	footwear	slippers	0	1	0
+dép tông	footwear	slippers	0	1	0
+dép xỏ ngón	footwear	slippers	0	0	0
+dép	footwear	slippers	0	0	0
+dép sục	footwear	slippers	0	0	0
+sục	footwear	slippers	0	0	0
+giày	footwear		1	0	0
+ba lô	bag	backpack	0	1	0
+túi xách	bag	handbag	0	1	0
+túi xách tay	bag	handbag	0	0	0
+túi tote	bag	handbag	0	0	0
+túi nilon	bag	handbag	0	0	0
+túi ni lông	bag	handbag	0	0	0
+túi bóng	bag	handbag	0	0	0
+túi chéo	bag	crossbody_bag	0	1	0
+túi đeo chéo	bag	crossbody_bag	0	1	0
+túi đeo vai	bag	crossbody_bag	0	0	0
+túi đeo hông	bag	crossbody_bag	0	0	0
+túi	bag		1	0	0
+mũ lưỡi trai	hat	cap	0	1	0
+mũ chìa	hat	cap	0	0	0
+mũ bảo hiểm	hat	helmet	0	1	0
+nón bảo hiểm	hat	helmet	0	0	0
+mũ len	hat	beanie	0	1	0
+mũ rộng vành	hat	sun_hat	0	1	0
+nón lá	hat	sun_hat	0	1	0
+mũ tai bèo	hat	sun_hat	0	0	0
+mũ phớt	hat	sun_hat	0	0	0
+mũ	hat		1	0	0
+nón	hat		1	0	0
+kính	accessory		1	0	0
+kính râm	accessory		1	0	0
+kính mắt	accessory		1	0	0
+khẩu trang	accessory		1	0	0
+khăn	accessory		1	0	0
+khăn quàng	accessory		1	0	0
+thắt lưng	accessory		1	0	0
+đồng hồ	accessory		1	0	0
+cà vạt	accessory		1	0	0
+ô	accessory		1	0	0
+dù	accessory		1	0	0
+tất	accessory		1	0	0
+vớ	accessory		1	0	0
+cộc tay	sleeve	short_sleeve	0	1	0
+ngắn tay	sleeve	short_sleeve	0	1	0
+tay ngắn	sleeve	short_sleeve	0	0	0
+tay cộc	sleeve	short_sleeve	0	0	0
+dài tay	sleeve	long_sleeve	0	1	0
+tay dài	sleeve	long_sleeve	0	0	0
+tay lỡ	sleeve		1	0	0
+đen	color	black	0	1	0
+đen tuyền	color	black	0	0	0
+trắng	color	white	0	1	0
+trắng tinh	color	white	0	0	0
+trắng ngà	color	white	0	0	0
+xám	color	gray	0	1	0
+ghi	color	gray	0	1	0
+bạc	color	gray	0	0	0
+lông chuột	color	gray	0	0	1
+xanh dương	color	blue	0	1	0
+xanh nước biển	color	blue	0	1	0
+xanh da trời	color	blue	0	0	0
+xanh lam	color	blue	0	0	0
+xanh cô ban	color	blue	0	0	0
+xanh lá	color	green	0	1	0
+xanh lá cây	color	green	0	1	0
+xanh rêu	color	green	0	0	0
+xanh cốm	color	green	0	0	0
+xanh lục	color	green	0	0	0
+đỏ	color	red	0	1	0
+đỏ đô	color	red	0	1	0
+đỏ thẫm	color	red	0	0	0
+đỏ mận	color	red	0	0	0
+đỏ tươi	color	red	0	0	0
+vàng	color	yellow	0	1	0
+vàng chanh	color	yellow	0	0	0
+vàng nghệ	color	yellow	0	0	0
+vàng bò	color	yellow	0	0	0
+cam	color	orange	0	1	0
+da cam	color	orange	0	0	0
+tím	color	purple	0	1	0
+tím huế	color	purple	0	0	0
+hồng	color	pink	0	1	0
+hồng phấn	color	pink	0	0	0
+hồng cánh sen	color	pink	0	0	0
+nâu	color	brown_beige	0	1	0
+be	color	brown_beige	0	1	1
+kem	color	brown_beige	0	0	1
+da	color	brown_beige	0	0	1
+hạt dẻ	color	brown_beige	0	0	0
+xanh	color		1	0	0
+xanh đen	color		1	0	0
+xanh than	color		1	0	0
+xanh tím than	color		1	0	0
+tím than	color		1	0	0
+navy	color		1	0	0
+xanh ngọc	color		1	0	0
+tối màu	color		1	0	0
+sáng màu	color		1	0	0
+nhiều màu	color		1	0	0
+tóc	part		1	0	0
+mái tóc	part		1	0	0
+râu	part		1	0	0
+chữ	part		1	0	0
+hình in	part		1	0	0
+hoạ tiết	part		1	0	0
+hoa văn	part		1	0	0
+sọc	part		1	0	0
+kẻ	part		1	0	0
+kẻ sọc	part		1	0	0
+kẻ caro	part		1	0	0
+viền	part		1	0	0
+logo	part		1	0	0
+đế giày	part		1	0	0
+đế	part		1	0	0
+dây giày	part		1	0	0
+quai	part		1	0	0
+cổ áo	part		1	0	0
+cổ	part		1	0	0
+gọng kính	part		1	0	0
+điện thoại	part		1	0	0
+nền	part		1	0	0
+tường	part		1	0	0
+xe	part		1	0	0

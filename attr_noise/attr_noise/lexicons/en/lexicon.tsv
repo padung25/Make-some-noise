@@ -1,0 +1,176 @@
+phrase	attr_type	group	is_ambiguous	can_replace	requires_color_word
+t-shirt	top	tshirt	0	1	0
+polo shirt	top	tshirt	0	1	0
+polo	top	tshirt	0	0	0
+dress shirt	top	shirt	0	1	0
+button-up shirt	top	shirt	0	1	0
+button-down shirt	top	shirt	0	0	0
+collared shirt	top	shirt	0	0	0
+blouse	top	shirt	0	1	0
+jacket	top	jacket	0	1	0
+coat	top	jacket	0	1	0
+windbreaker	top	jacket	0	0	0
+blazer	top	jacket	0	0	0
+suit jacket	top	jacket	0	0	0
+denim jacket	top	jacket	0	0	0
+leather jacket	top	jacket	0	0	0
+parka	top	jacket	0	0	0
+vest	top	jacket	0	0	0
+hoodie	top	hoodie	0	1	0
+sweatshirt	top	hoodie	0	1	0
+hooded sweatshirt	top	hoodie	0	0	0
+sweater	top	sweater	0	1	0
+pullover	top	sweater	0	0	0
+cardigan	top	sweater	0	0	0
+knitwear	top	sweater	0	0	0
+tank top	top	sleeveless	0	1	0
+sleeveless top	top	sleeveless	0	1	0
+sleeveless shirt	top	sleeveless	0	0	0
+camisole	top	sleeveless	0	0	0
+shirt	top		1	0	0
+top	top		1	0	0
+jeans	bottom	long_pants	0	1	0
+trousers	bottom	long_pants	0	1	0
+long pants	bottom	long_pants	0	1	0
+slacks	bottom	long_pants	0	0	0
+leggings	bottom	long_pants	0	0	0
+sweatpants	bottom	long_pants	0	0	0
+cargo pants	bottom	long_pants	0	0	0
+khakis	bottom	long_pants	0	0	0
+shorts	bottom	shorts	0	1	0
+short pants	bottom	shorts	0	0	0
+denim shorts	bottom	shorts	0	0	0
+skirt	bottom	skirt_dress	0	1	0
+dress	bottom	skirt_dress	0	1	0
+mini skirt	bottom	skirt_dress	0	0	0
+long skirt	bottom	skirt_dress	0	0	0
+pants	bottom		1	0	0
+sneakers	footwear	sneakers	0	1	0
+running shoes	footwear	sneakers	0	1	0
+athletic shoes	footwear	sneakers	0	0	0
+sports shoes	footwear	sneakers	0	0	0
+tennis shoes	footwear	sneakers	0	0	0
+canvas shoes	footwear	sneakers	0	0	0
+trainers	footwear	sneakers	0	0	0
+dress shoes	footwear	dress_shoes	0	1	0
+leather shoes	footwear	dress_shoes	0	1	0
+loafers	footwear	dress_shoes	0	0	0
+oxfords	footwear	dress_shoes	0	0	0
+flats	footwear	dress_shoes	0	0	0
+high heels	footwear	dress_shoes	0	0	0
+heels	footwear	dress_shoes	0	0	0
+boots	footwear	boots	0	1	0
+ankle boots	footwear	boots	0	0	0
+sandals	footwear	sandals	0	1	0
+slippers	footwear	slippers	0	1	0
+flip-flops	footwear	slippers	0	1	0
+slides	footwear	slippers	0	0	0
+clogs	footwear	slippers	0	0	0
+shoes	footwear		1	0	0
+footwear	footwear		1	0	0
+backpack	bag	backpack	0	1	0
+rucksack	bag	backpack	0	0	0
+handbag	bag	handbag	0	1	0
+purse	bag	handbag	0	1	0
+tote bag	bag	handbag	0	0	0
+shopping bag	bag	handbag	0	0	0
+plastic bag	bag	handbag	0	0	0
+crossbody bag	bag	crossbody_bag	0	1	0
+shoulder bag	bag	crossbody_bag	0	1	0
+messenger bag	bag	crossbody_bag	0	0	0
+sling bag	bag	crossbody_bag	0	0	0
+waist bag	bag	crossbody_bag	0	0	0
+bag	bag		1	0	0
+baseball cap	hat	cap	0	1	0
+cap	hat	cap	0	1	0
+helmet	hat	helmet	0	1	0
+beanie	hat	beanie	0	1	0
+knit hat	hat	beanie	0	0	0
+sun hat	hat	sun_hat	0	1	0
+bucket hat	hat	sun_hat	0	1	0
+straw hat	hat	sun_hat	0	0	0
+hat	hat		1	0	0
+glasses	accessory		1	0	0
+eyeglasses	accessory		1	0	0
+sunglasses	accessory		1	0	0
+mask	accessory		1	0	0
+face mask	accessory		1	0	0
+scarf	accessory		1	0	0
+belt	accessory		1	0	0
+watch	accessory		1	0	0
+tie	accessory		1	0	0
+necktie	accessory		1	0	0
+umbrella	accessory		1	0	0
+socks	accessory		1	0	0
+short-sleeved	sleeve	short_sleeve	0	1	0
+short sleeve	sleeve	short_sleeve	0	1	0
+short sleeves	sleeve	short_sleeve	0	0	0
+long-sleeved	sleeve	long_sleeve	0	1	0
+long sleeve	sleeve	long_sleeve	0	1	0
+long sleeves	sleeve	long_sleeve	0	0	0
+black	color	black	0	1	0
+white	color	white	0	1	0
+off-white	color	white	0	0	0
+gray	color	gray	0	1	0
+silver	color	gray	0	0	0
+charcoal	color	gray	0	0	0
+blue	color	blue	0	1	0
+navy blue	color	blue	0	0	0
+sky blue	color	blue	0	0	0
+royal blue	color	blue	0	0	0
+cyan	color	blue	0	0	0
+turquoise	color	blue	0	0	0
+green	color	green	0	1	0
+olive	color	green	0	0	0
+olive green	color	green	0	0	0
+emerald	color	green	0	0	0
+red	color	red	0	1	0
+maroon	color	red	0	0	0
+burgundy	color	red	0	0	0
+crimson	color	red	0	0	0
+yellow	color	yellow	0	1	0
+gold	color	yellow	0	0	0
+mustard	color	yellow	0	0	0
+orange	color	orange	0	1	0
+purple	color	purple	0	1	0
+violet	color	purple	0	0	0
+lavender	color	purple	0	0	0
+pink	color	pink	0	1	0
+magenta	color	pink	0	0	0
+rose	color	pink	0	0	0
+brown	color	brown_beige	0	1	0
+beige	color	brown_beige	0	1	0
+khaki	color	brown_beige	0	0	0
+tan	color	brown_beige	0	0	0
+cream	color	brown_beige	0	0	0
+camel	color	brown_beige	0	0	0
+colorful	color		1	0	0
+multicolored	color		1	0	0
+dark-colored	color		1	0	0
+light-colored	color		1	0	0
+hair	part		1	0	0
+beard	part		1	0	0
+skin	part		1	0	0
+text	part		1	0	0
+lettering	part		1	0	0
+words	part		1	0	0
+logo	part		1	0	0
+stripes	part		1	0	0
+stripe	part		1	0	0
+plaid	part		1	0	0
+pattern	part		1	0	0
+print	part		1	0	0
+collar	part		1	0	0
+sole	part		1	0	0
+soles	part		1	0	0
+laces	part		1	0	0
+shoelaces	part		1	0	0
+strap	part		1	0	0
+straps	part		1	0	0
+phone	part		1	0	0
+cellphone	part		1	0	0
+bottle	part		1	0	0
+background	part		1	0	0
+wall	part		1	0	0
+bicycle	part		1	0	0
+car	part		1	0	0

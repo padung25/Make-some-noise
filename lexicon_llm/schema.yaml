@@ -1,0 +1,119 @@
+# Universal person-search attribute taxonomy (dataset-independent).
+# Used by lexicon_llm to generate language lexicons (lexicon.tsv + rules.yaml) zero-shot for any language.
+
+item_slots:
+  top:
+    description: Upper-body clothing
+    groups:
+      tshirt: T-shirt, tee, polo shirt
+      shirt: Button-up dress shirt, collared shirt, blouse
+      jacket: Jacket, coat, windbreaker, blazer, vest
+      hoodie: Hoodie, sweatshirt
+      sweater: Knit sweater, pullover, cardigan
+      sleeveless: Tank top, sleeveless top, camisole
+  bottom:
+    description: Lower-body clothing
+    groups:
+      long_pants: Long pants, jeans, trousers, slacks, leggings, sweatpants
+      shorts: Shorts, short pants
+      skirt_dress: Skirt, dress
+  footwear:
+    description: Shoes and sandals
+    groups:
+      sneakers: Sneakers, running shoes, sports shoes, canvas shoes
+      dress_shoes: Leather dress shoes, loafers, oxfords, flats, heels
+      boots: Boots
+      sandals: Sandals, strapped sandals
+      slippers: Slippers, flip-flops, slides, clogs
+  bag:
+    description: Bags carried or worn
+    groups:
+      backpack: Backpack, rucksack
+      handbag: Handbag, purse, tote bag
+      crossbody_bag: Crossbody bag, shoulder bag, messenger bag, waist bag
+  hat:
+    description: Headwear
+    groups:
+      cap: Baseball cap, peaked cap
+      helmet: Helmet
+      beanie: Beanie, knit hat
+      sun_hat: Wide-brimmed hat, bucket hat, sun hat
+  accessory:
+    description: Accessories whose color can be edited (glasses, mask, scarf, belt, watch, tie, umbrella)
+    groups: {}
+
+colors:
+  black: Black
+  white: White
+  gray: Gray, silver, charcoal
+  blue: Blue, navy blue, sky blue, cyan
+  green: Green, olive, dark green
+  red: Red, maroon, burgundy
+  yellow: Yellow, gold
+  orange: Orange
+  purple: Purple, violet, lavender
+  pink: Pink, magenta, rose
+  brown_beige: Brown, beige, khaki, tan, cream
+
+sleeves:
+  short_sleeve: Short-sleeved
+  long_sleeve: Long-sleeved
+
+# Domain-level visual confusable pairs (by group ID, independent of dataset and language).
+# Pairs here are visually close in surveillance/person-search photos and should not be swapped for each other.
+confusable:
+  top:
+    - [jacket, hoodie]
+  footwear:
+    - [slippers, sandals]
+    - [sneakers, dress_shoes]
+  color:
+    - [black, gray]
+    - [red, pink]
+    - [brown_beige, yellow]
+
+# Language-level rules (copied into rules.yaml when exporting a language lexicon).
+languages:
+  vi:
+    display_name: Vietnamese
+    color_position: after
+    sleeve_position: after
+    color_modifier_position: after
+    clause_separators: ",;.:!?"
+    max_gap_words: 4
+    max_negation_gap: 3
+    color_markers: [màu, mầu]
+    color_bridges: [màu, mầu, có, với, là, mang, sắc]
+    color_modifiers: [đậm, nhạt, sáng, tối, tươi, sẫm, thẫm, sậm]
+    color_stop_words: []
+    negation_words: [không, chẳng, chả, chưa]
+    spelling_variants:
+      balo: [ba, lô]
+      giầy: [giày]
+      mầu: [màu]
+      sooc: [short]
+      soóc: [short]
+      jeans: [jean]
+      sơmi: [sơ, mi]
+      tshirt: [phông]
+  en:
+    display_name: English
+    color_position: before_or_after
+    sleeve_position: before
+    color_modifier_position: before
+    clause_separators: ",;.:!?"
+    max_gap_words: 2
+    max_negation_gap: 3
+    color_markers: []
+    color_bridges: [colored, color, in, is, are, of]
+    color_modifiers: [dark, light, bright, pale, deep, navy, neon, pastel]
+    color_stop_words: [and, or, but, with, wearing, carrying, holding]
+    negation_words: ["not", "no", "without", "never"]
+    spelling_variants:
+      tshirt: [t, shirt]
+      tee: [t, shirt]
+      grey: [gray]
+      sneaker: [sneakers]
+      boot: [boots]
+      sandal: [sandals]
+      slipper: [slippers]

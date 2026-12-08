@@ -1,0 +1,31 @@
+language: vi
+color_position: after
+sleeve_position: after
+color_modifier_position: after
+clause_separators: ",;.:!?"
+max_gap_words: 4
+max_negation_gap: 3
+color_markers: [màu, mầu]
+color_bridges: [màu, mầu, có, với, là, mang, sắc]
+color_modifiers: [đậm, nhạt, sáng, tối, tươi, sẫm, thẫm, sậm]
+color_stop_words: []
+negation_words: [không, chẳng, chả, chưa]
+spelling_variants:
+  balo: [ba, lô]
+  giầy: [giày]
+  mầu: [màu]
+  sooc: [short]
+  soóc: [short]
+  jeans: [jean]
+  sơmi: [sơ, mi]
+  tshirt: [phông]
+confusable:
+  top:
+    - [jacket, hoodie]
+  footwear:
+    - [slippers, sandals]
+    - [sneakers, dress_shoes]
+  color:
+    - [black, gray]
+    - [red, pink]
+    - [brown_beige, yellow]

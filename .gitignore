@@ -1,0 +1,19 @@
+# Secrets & local environments
+.env
+.venv/
+venv/
+
+# Python caches & build artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# OS files
+desktop.ini
+.DS_Store
+Thumbs.db
+
+# Generated outputs & legacy
+output_*/
+legacy/
