@@ -8,15 +8,15 @@ import unicodedata
 from typing import NamedTuple
 
 WORD = re.compile(r"\w+")
-TONES = "̣̀́̃̉"  # dấu thanh tiếng Việt ở dạng tách rời (NFD)
-OLD_STYLE = re.compile(f"([ou])([{TONES}])([aey])")  # gộp kiểu đặt dấu cũ/mới: "hòa" -> "hoà"
+TONES = "̣̀́̃̉"
+OLD_STYLE = re.compile(f"([ou])([{TONES}])([aey])")
 
 
 class Token(NamedTuple):
-    norm: str    # dạng chuẩn hoá để tra từ điển
-    start: int   # vị trí bắt đầu trong caption gốc
-    end: int     # vị trí kết thúc trong caption gốc
-    clause: int  # chỉ số mệnh đề (tăng khi gặp dấu trong clause_separators)
+    norm: str
+    start: int
+    end: int
+    clause: int
 
 
 def normalize_word(word: str) -> str:

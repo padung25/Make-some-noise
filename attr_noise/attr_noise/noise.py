@@ -6,7 +6,7 @@ Tối ưu 2: loại trừ các cặp dễ nhầm về mặt thị giác (`confus
 from __future__ import annotations
 
 import hashlib
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 import numpy as np
@@ -37,8 +37,8 @@ def match_case(old: str, new: str) -> str:
 class Edit:
     """Một chỗ sửa thuộc tính trên caption gốc."""
     attr_id: int
-    family: str                   # "color" | "type"
-    attr_type: str                # color | top | bottom | footwear | bag | hat | sleeve
+    family: str
+    attr_type: str
     item_id: int | None
     old: str
     new: str
@@ -81,20 +81,7 @@ def apply_edits(caption: str, edits: list[Edit]) -> tuple[str, list[Edit]]:
         out.append(e.new)
         cur_len += len(e.new)
         pos = end
-        applied.append(
-            Edit(
-                attr_id=e.attr_id,
-                family=e.family,
-                attr_type=e.attr_type,
-                item_id=e.item_id,
-                old=e.old,
-                new=e.new,
-                old_group=e.old_group,
-                new_group=e.new_group,
-                span_old=e.span_old,
-                span_new=new_span,
-            )
-        )
+        applied.append(replace(e, span_new=new_span))
     out.append(caption[pos:])
     return "".join(out), applied
 
@@ -110,7 +97,6 @@ class AttributeNoise:
 
     def __init__(self, lexicon: Lexicon):
         self.lexicon = lexicon
-        # Pool thay thế chỉ lấy các cụm rõ nhóm có can_replace=1 (Tối ưu 1)
         self.replace_pools: dict[tuple[str, str], list[Entry]] = {}
         self.groups_by_type: dict[str, list[str]] = {}
         for entry in lexicon.entries.values():
@@ -176,13 +162,13 @@ class AttributeNoise:
         caption: str,
         *,
         families: tuple[str, ...] = FAMILIES,
-        mode: str = "all",
+        mode: str = "k",
         noise_prob: float = 1.0,
-        k: int | None = None,
+        k: int | None = 1,
         seed: int = 0,
         uid: str | None = None,
     ) -> tuple[str, list[Edit]]:
-        """Bóc tách và thay thế thuộc tính trên một caption độc lập.
+        """Mặc định thay ngẫu nhiên một thuộc tính hợp lệ trong caption.
 
         mode:
         - "all": đổi toàn bộ thuộc tính hợp lệ thuộc `families`.

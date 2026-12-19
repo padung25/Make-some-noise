@@ -128,7 +128,6 @@ def test_build_deduplicates_and_preserves_canonical():
     )
     rows = {r["phrase"]: r for r in csv.DictReader(io.StringIO(built.tsv()), delimiter="\t")}
     assert list(next(iter(rows.values()))) == COLUMNS
-    # "balo" chuẩn hoá thành "ba lô" nên không sinh dòng trùng
     assert "ba lô" in rows and "balo" not in rows
     assert rows["áo phông"]["can_replace"] == "1"
     assert rows["áo pull"]["can_replace"] == "0"
@@ -153,30 +152,28 @@ def test_generate_and_load_directly_in_attr_noise(tmp_path):
     gen = LexiconGenerator(cfg_path, client=client)
 
     est = gen.estimate("all")
-    assert est["calls_remaining"] == 6  # 3 calls cho vi + 3 calls cho en
+    assert est["calls_remaining"] == 6
 
     for lang in ("vi", "en"):
         built = gen.generate_language(lang)
         gen.export(built, tmp_path / "output" / lang)
     assert client.n == 6
 
-    # Chạy lại dùng bộ đệm: 0 lần gọi API
     gen2 = LexiconGenerator(cfg_path, client=FakeClient(lambda *_: 1 / 0))
     assert gen2.estimate("all")["calls_remaining"] == 0
     gen2.generate_language("vi")
     gen2.generate_language("en")
 
-    # Kiểm tra attr_noise đọc trực tiếp đầu ra cho cả vi và en
     sys.path.insert(0, str(ATTR_ROOT))
     attr_noise = pytest.importorskip("attr_noise")
 
     noiser_vi = attr_noise.AttributeNoise.from_dir(tmp_path / "output" / "vi")
-    noisy_vi, edits_vi = noiser_vi.inject("Nam tóc đen mặc áo phông trắng, quần bò đỏ.", seed=0)
+    noisy_vi, edits_vi = noiser_vi.inject("Nam tóc đen mặc áo phông trắng, quần bò đỏ.", mode="all", seed=0)
     assert noisy_vi.startswith("Nam tóc đen mặc ")
     assert len(edits_vi) == 4
 
     noiser_en = attr_noise.AttributeNoise.from_dir(tmp_path / "output" / "en")
-    noisy_en, edits_en = noiser_en.inject("A woman with black hair wearing a white t-shirt and blue jeans.", seed=0)
+    noisy_en, edits_en = noiser_en.inject("A woman with black hair wearing a white t-shirt and blue jeans.", mode="all", seed=0)
     assert "with black hair" in noisy_en
     assert len(edits_en) == 4
 
@@ -186,7 +183,7 @@ def test_cache_survives_cut_line_and_error_handling(tmp_path):
     m.ask("t", "s", "one", {})
     m.ask("t", "s", "two", {})
     raw = m.cache_path.read_bytes()
-    m.cache_path.write_bytes(raw[:-5])  # cắt dở dòng cuối
+    m.cache_path.write_bytes(raw[:-5])
 
     m2 = LLM("gpt-4o-mini-2024-07-18", tmp_path / "cache.jsonl", client=FakeClient(lambda *_: {"ok": 1}))
     m2.ask("t", "s", "one", {})

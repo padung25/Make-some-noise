@@ -99,7 +99,6 @@ def build_lexicon(
         if not surface or not k:
             return
         if k in seen:
-            # Nếu cụm đã xuất hiện ở cùng nhóm và lần này là canonical thì nâng cấp can_replace = 1
             existing = seen[k]
             if existing["attr_type"] == attr_type and existing["group"] == group and can_replace == 1:
                 existing["can_replace"] = 1
@@ -113,7 +112,6 @@ def build_lexicon(
             "requires_color_word": int(requires_color_word) if attr_type == "color" else 0,
         }
 
-    # 1. Món đồ rõ nhóm (canonical trước để ưu tiên can_replace = 1)
     for item_group in items_out.get("groups", []):
         slot = item_group["slot"]
         group = item_group["group"]
@@ -124,7 +122,6 @@ def build_lexicon(
         for phrase in item_group.get("synonyms", []):
             add_row(phrase, slot, group, is_ambiguous=0, can_replace=0)
 
-    # 2. Màu sắc rõ nhóm
     for color_group in colors_out.get("groups", []):
         group = color_group["group"]
         if group not in schema.colors:
@@ -136,7 +133,6 @@ def build_lexicon(
         for phrase in color_group.get("requires_color_word", []):
             add_row(phrase, "color", group, is_ambiguous=0, can_replace=0, requires_color_word=1)
 
-    # 3. Tay áo rõ nhóm
     for sleeve_group in extra_out.get("sleeves", []):
         group = sleeve_group["group"]
         if group not in schema.sleeves:
@@ -146,7 +142,6 @@ def build_lexicon(
         for phrase in sleeve_group.get("synonyms", []):
             add_row(phrase, "sleeve", group, is_ambiguous=0, can_replace=0)
 
-    # 4. Phụ kiện, cụm mơ hồ, và bộ phận không phải trang phục (ưu tiên thấp hơn cụm rõ nhóm)
     for phrase in items_out.get("accessories", []):
         add_row(phrase, "accessory", "", is_ambiguous=1, can_replace=0)
 
@@ -162,7 +157,6 @@ def build_lexicon(
     for phrase in extra_out.get("parts", []):
         add_row(phrase, "part", "", is_ambiguous=1, can_replace=0)
 
-    # Đảm bảo mỗi nhóm rõ có ít nhất một cụm can_replace = 1 (nếu có dòng nào thuộc nhóm đó)
     by_group: dict[tuple[str, str], list[dict]] = {}
     for row in seen.values():
         if row["is_ambiguous"] == 0 and row["group"]:

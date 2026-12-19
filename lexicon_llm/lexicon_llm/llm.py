@@ -12,9 +12,11 @@ import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
-# USD / 1 triệu token: vào, vào đã được OpenAI đệm, ra. Giá đọc trên developers.openai.com ngày 2026-11-26.
-PRICES = {"gpt-4o-mini": (0.15, 0.075, 0.60)}
-MAX_STREAK = 20  # chừng này yêu cầu lỗi liên tiếp thì coi là lỗi chung (mất mạng...) và dừng
+PRICES = {
+    "gpt-4o-mini": (0.15, 0.075, 0.60),
+    "gpt-6-luna": (0.10, 0.01, 0.50),
+}
+MAX_STREAK = 20
 
 
 class LLMError(RuntimeError):
@@ -58,7 +60,7 @@ class LLM:
         self._client = client
         self._lock = threading.Lock()
         self.calls = 0
-        self.usage = {"input": 0, "cached": 0, "output": 0}  # chỉ đếm lần gọi thật trong phiên này
+        self.usage = {"input": 0, "cached": 0, "output": 0}
         self._cache, self._newline = self._read_cache()
 
     def _read_cache(self) -> tuple[dict, bool]:
@@ -124,11 +126,11 @@ class LLM:
                 instructions=system,
                 input=user,
                 max_output_tokens=self.max_output_tokens,
-                store=False,  # không để OpenAI lưu caption
+                store=False,
                 text={"format": {"type": "json_schema", "name": name, "schema": schema, "strict": True}},
                 **extra,
             )
-        except Exception as ex:  # lỗi của thư viện OpenAI, sau khi nó đã tự thử lại max_retries lần
+        except Exception as ex:
             raise _api_error(ex) from ex
 
         tokens = [0, 0, 0]

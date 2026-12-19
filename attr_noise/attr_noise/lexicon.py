@@ -70,8 +70,8 @@ class Item:
 class Attribute:
     """Một thuộc tính bóc tách được: màu (`family="color"`) hoặc loại đồ / tay áo (`family="type"`)."""
     attr_id: int
-    family: str                # "color" | "type"
-    attr_type: str             # color | top | bottom | footwear | bag | hat | sleeve
+    family: str
+    attr_type: str
     group: str | None
     item_id: int | None
     char_span: tuple[int, int]
@@ -332,7 +332,6 @@ class Lexicon:
         if self.color_position == "before":
             return self._scan_owner(m, unit_at, owner_of, tokens, direction=1)
 
-        # before_or_after (tiếng Anh): ưu tiên nhìn về trước ("white shirt"), không thấy mới nhìn lùi ("shirt is white")
         owner, gap = self._scan_owner(m, unit_at, owner_of, tokens, direction=1)
         if owner is not None and gap <= self.max_gap_words:
             return owner, gap

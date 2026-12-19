@@ -1,0 +1,28 @@
+{
+ "version": "1.0.0",
+ "time": "2026-12-16T11:25:21",
+ "model": "gpt-6-luna",
+ "temperature": null,
+ "language": "vi",
+ "summary": {
+  "language": "vi",
+  "total_rows": 180,
+  "replaceable_rows": 68,
+  "by_attr_type": {
+   "top": 30,
+   "bottom": 17,
+   "footwear": 25,
+   "bag": 13,
+   "hat": 15,
+   "accessory": 10,
+   "sleeve": 6,
+   "color": 49,
+   "part": 15
+  }
+ },
+ "sha256": {
+  "schema": "b4ced542c35a4e2af343392f8f3462c911e407b57ed16cbd0e6ea0c760f88da8",
+  "lexicon.tsv": "28a898a5c1daca9f7ccdc3e126593b1903794d4bee81075cb3af1b09e0178678",
+  "rules.yaml": "0ad06e136789c0e7258e5e54e897d74fe4c515dced0c3850a7dc924221eeaed2"
+ }
+}

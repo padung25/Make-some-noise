@@ -24,7 +24,6 @@ noiser_vi = AttributeNoise.for_language("vi")
 noisy, edits = noiser_vi.inject(
     "Người phụ nữ mặc áo phông cộc tay màu trắng, quần bò xanh nước biển, đeo ba lô đen.",
     families=("color", "type"),  # ("color",), ("type",), hoặc cả hai
-    mode="all",                  # "all" | "prob" | "k"
     seed=0,
 )
 
@@ -44,14 +43,22 @@ custom = AttributeNoise.from_dir("../lexicon_llm/output/vi")
 ## Chạy trên cả tập dữ liệu
 
 ```bash
-# Chạy bằng tham số dòng lệnh
-python -m attr_noise.scripts.inject_noise \
-    --input path/to/dataset.json \
-    --output output_vi_r0.2 \
-    --lang vi --ratio 0.2 --families color type --mode all --seed 0
+# Tiếng Việt, tỷ lệ mặc định 20%, seed 0
+python -m attr_noise.scripts.inject_noise --input dataset.json --output out_vi
 
-# Hoặc dùng file cấu hình YAML
-python -m attr_noise.scripts.inject_noise --config configs/example_vi.yaml
+# Dùng từ điển riêng và chỉ đổi màu
+python -m attr_noise.scripts.inject_noise --input dataset.json --output out_color --lexicon-dir ../lexicon_llm/output/vi --families color
+```
+
+Nếu bản ghi có trường `split`, lệnh chỉ sửa bản ghi `train`. Mỗi caption được chọn sẽ đổi ngẫu nhiên **một thuộc tính** hợp lệ. Dùng `--lang en` cho tiếng Anh, `--ratio` để đổi tỷ lệ caption và `--seed` để đổi kết quả lấy mẫu.
+
+Trong Python, `inject()` và `inject_dataset()` mặc định dùng `mode="k", k=1`. Tăng `k` để sửa nhiều thuộc tính, dùng `mode="all"` để sửa tất cả hoặc `mode="prob", noise_prob=0.5` để mỗi thuộc tính có 50% cơ hội được sửa. Đặt `split=None` trong `inject_dataset()` để xét mọi bản ghi.
+
+```python
+from attr_noise import AttributeNoise, inject_dataset
+
+noiser = AttributeNoise.for_language("vi")
+inject_dataset(noiser, "dataset.json", "out_k2", mode="k", k=2, split="train")
 ```
 
 Đầu ra trong thư mục `--output`:

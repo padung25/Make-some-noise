@@ -78,8 +78,6 @@ def test_ao_dai_tay_does_not_collide(lx):
 
 
 def test_canonical_only_replacements_and_confusable_excluded(noiser):
-    # Tối ưu 1: cụm thay thế luôn nằm trong tập can_replace=1 (không phát sinh từ hiếm như "áo măng tô" hay "đỏ thẫm")
-    # Tối ưu 2: không đổi các cặp dễ nhầm (jacket <-> hoodie, black <-> gray, red <-> pink)
     cap = "mặc áo khoác màu đen, đi dép lê màu đỏ"
     seen_tops = set()
     seen_black_repl = set()
@@ -105,6 +103,12 @@ def test_canonical_only_replacements_and_confusable_excluded(noiser):
     assert "pink" not in seen_red_repl
 
 
+def test_default_changes_one_attribute(noiser):
+    noisy, edits = noiser.inject(CAP)
+    assert len(edits) == 1
+    assert (noisy, edits) == noiser.inject(CAP, mode="k", k=1)
+
+
 def test_modes_case_spans_and_reproducibility(noiser):
     noisy1, edits1 = noiser.inject(CAP, mode="all", seed=7)
     noisy2, edits2 = noiser.inject(CAP, mode="all", seed=7)
@@ -121,7 +125,6 @@ def test_modes_case_spans_and_reproducibility(noiser):
 
     assert noiser.inject(CAP, mode="prob", noise_prob=0.0, seed=0) == (CAP, [])
 
-    # Giữ viết hoa chữ đầu
     noisy_cap, edits_cap = noiser.inject("Áo phông màu trắng.", families=("type",), seed=1)
     assert len(edits_cap) == 1 and edits_cap[0].new[0].isupper()
     assert noisy_cap.startswith(edits_cap[0].new)

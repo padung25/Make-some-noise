@@ -1,5 +1,3 @@
-# Universal person-search attribute taxonomy (dataset-independent).
-# Used by lexicon_llm to generate language lexicons (lexicon.tsv + rules.yaml) zero-shot for any language.
 
 item_slots:
   top:
@@ -59,8 +57,6 @@ sleeves:
   short_sleeve: Short-sleeved
   long_sleeve: Long-sleeved
 
-# Domain-level visual confusable pairs (by group ID, independent of dataset and language).
-# Pairs here are visually close in surveillance/person-search photos and should not be swapped for each other.
 confusable:
   top:
     - [jacket, hoodie]
@@ -72,7 +68,6 @@ confusable:
     - [red, pink]
     - [brown_beige, yellow]
 
-# Language-level rules (copied into rules.yaml when exporting a language lexicon).
 languages:
   vi:
     display_name: Vietnamese

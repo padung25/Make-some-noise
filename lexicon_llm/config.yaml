@@ -1,8 +1,6 @@
-# Đường dẫn tương đối tính từ thư mục lexicon_llm/
 schema: schema.yaml
-work_dir: runs/zero_shot     # bộ đệm câu trả lời của LLM (llm_cache.jsonl)
-out_dir: output              # thư mục xuất từ điển theo ngôn ngữ: output/{lang}/
+work_dir: runs/zero_shot
+out_dir: output
 
-# LLM
-model: gpt-4o-mini-2024-07-18   # OpenAI tắt mô hình này ngày 2027-01-14
-temperature: 0                  # null nếu mô hình không nhận tham số này
+model: gpt-6-luna
+temperature: null

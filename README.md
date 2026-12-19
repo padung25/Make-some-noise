@@ -60,9 +60,6 @@ Make-some-noise/
 ├── attr_noise/                        # Giai đoạn 2: Bộ bóc tách & sinh nhiễu độc lập dataset
 │   ├── README.md                      # Hướng dẫn chi tiết gói attr_noise
 │   ├── pyproject.toml                 # Khai báo package attr-noise (numpy, PyYAML)
-│   ├── configs/                       # File cấu hình mẫu YAML cho CLI (tuỳ chọn)
-│   │   ├── example_vi.yaml
-│   │   └── example_en.yaml
 │   ├── attr_noise/
 │   │   ├── __init__.py                # Export API công khai
 │   │   ├── lexicons/                  # Từ điển ngôn ngữ tích hợp sẵn
@@ -115,7 +112,6 @@ noiser_vi = AttributeNoise.for_language("vi")
 noisy, edits = noiser_vi.inject(
     "Người phụ nữ mặc áo phông cộc tay màu trắng, quần bò xanh nước biển, đeo ba lô đen.",
     families=("color", "type"),  # ("color",), ("type",), hoặc cả hai
-    mode="all",                  # "all" | "prob" | "k"
     seed=0,
 )
 print(noisy)
@@ -144,23 +140,14 @@ Hỗ trợ trực tiếp 3 định dạng phổ biến:
 ```bash
 cd attr_noise
 
-# Chạy cho tập dữ liệu tiếng Việt (ví dụ VN3K)
-python -m attr_noise.scripts.inject_noise \
-    --input path/to/vn3k.json \
-    --output output_vi_r0.2 \
-    --lang vi --ratio 0.2 --families color type --mode all --seed 0 --split train
+# Tiếng Việt, tỷ lệ mặc định 20%
+python -m attr_noise.scripts.inject_noise --input vn3k.json --output out_vi
 
-# Chạy cho tập dữ liệu tiếng Anh (ví dụ CUHK-PEDES)
-python -m attr_noise.scripts.inject_noise \
-    --input path/to/reid_raw.json \
-    --output output_cuhk_r0.2 \
-    --lang en --ratio 0.2 --families color type --mode all --seed 0 --split train
-
-# Hoặc chạy qua file cấu hình YAML
-python -m attr_noise.scripts.inject_noise --config configs/example_vi.yaml
+# Tiếng Anh, chỉ đổi màu
+python -m attr_noise.scripts.inject_noise --input reid_raw.json --output out_en --lang en --families color
 ```
 
-**Bảng tham số CLI (`attr_noise.scripts.inject_noise`):**
+Lệnh chỉ yêu cầu `--input` và `--output`. Nếu dữ liệu có trường `split`, lệnh chỉ sửa các bản ghi `train`. Mỗi caption được chọn sẽ đổi ngẫu nhiên **một thuộc tính** hợp lệ trong các nhóm đã chọn (`mode="k", k=1`).
 
 | Tham số | Mặc định | Ý nghĩa |
 |---|---|---|
@@ -170,12 +157,9 @@ python -m attr_noise.scripts.inject_noise --config configs/example_vi.yaml
 | `--lexicon-dir` | `None` | Thư mục từ điển ngoài (chứa `lexicon.tsv` + `rules.yaml`), ưu tiên hơn `--lang` |
 | `--ratio` | `0.2` | Tỷ lệ caption bị thêm nhiễu trong `[0, 1]` |
 | `--families` | `color type` | Họ thuộc tính được phép sửa (`color`, `type`, hoặc cả hai) |
-| `--mode` | `all` | `all`: sửa hết; `prob`: sửa từng thuộc tính với xác suất `--noise-prob`; `k`: sửa đúng `--k` thuộc tính |
-| `--noise-prob` | `1.0` | Xác suất sửa từng thuộc tính (chỉ dùng khi `--mode prob`) |
-| `--k` | `None` | Số thuộc tính cần sửa mỗi caption (chỉ dùng khi `--mode k`) |
 | `--seed` | `0` | Hạt giống ngẫu nhiên (tái lập 100%) |
-| `--split` | `train` | Chỉ áp lên các entry có `split == giá trị này` (bỏ trống = áp tất cả) |
-| `--config` | `None` | File YAML cấu hình (tham số CLI nếu truyền thêm sẽ ghi đè YAML) |
+
+Nếu đang dùng lệnh cũ với `--config`, hãy truyền trực tiếp các tham số trong bảng. Để đổi `split`, tăng `k` hoặc dùng chế độ `all` hay `prob`, gọi [`inject_dataset()` trong Python](attr_noise/README.md#chạy-trên-cả-tập-dữ-liệu).
 
 **4 file đầu ra trong thư mục `--output`:**
 - `noisy.{json|jsonl|txt}`: dữ liệu sau khi thêm nhiễu (giữ nguyên định dạng gốc; với JSON/JSONL tự thêm `captions_clean` và `is_clean`).
@@ -394,7 +378,7 @@ Với mỗi thuộc tính hợp lệ thuộc `families` (`"color"` và/hoặc `"
    - Khởi tạo `np.random.default_rng([seed, sha256(uid or caption)[:8]])` nên kết quả của một caption **không phụ thuộc thứ tự duyệt**.
    - `mode="all"`: sửa toàn bộ thuộc tính thay được.
    - `mode="prob"`: giữ độc lập từng chỗ sửa với xác suất `noise_prob`.
-   - `mode="k"`: xáo ngẫu nhiên nhưng **ưu tiên chọn mỗi món đồ một thuộc tính trước** (nếu câu có đủ món thì `k=2` sẽ sửa trên 2 món khác nhau); nếu câu không đủ `k` thuộc tính hợp lệ thì giữ nguyên câu gốc.
+   - Mặc định `mode="k", k=1` chọn ngẫu nhiên một thuộc tính. Với `k` lớn hơn, chương trình ưu tiên chọn các món khác nhau. Nếu câu không đủ `k` thuộc tính thay được, chương trình giữ nguyên câu gốc.
 
 ### Bước 2.5 — Viết lại câu trên `char_span` gốc (`apply_edits`, `match_case`)
 
@@ -425,9 +409,9 @@ Với mỗi thuộc tính hợp lệ thuộc `families` (`"color"` và/hoặc `"
    - `quần` là `ambiguous` → **không đổi loại**, nhưng vẫn sở hữu màu `đen` phía sau nên màu `đen` của quần vẫn sửa được.
    - 6 thuộc tính hợp lệ: `áo phông`, `ngắn tay`, `xanh dương`, `đen` (quần), `giày thể thao`, `đen` (giày).
 4. **Rút giá trị thay (`can_replace=1`, loại `confusable`) & viết lại (`seed=0`):**
-   - `áo phông → áo khoác`, `ngắn tay → dài tay`, `xanh dương → đen`, `đen → trắng`, `giày thể thao → xăng đan`, `đen → đỏ đô`.
+   - Chọn độ dài tay áo và thay `ngắn tay → dài tay`.
 5. **Câu nhiễu đầu ra:**
-   > `Một phụ nữ tóc màu đen được cắt ngắn ngang cổ, mặc áo khoác dài tay màu đen, quần màu trắng và đi xăng đan màu đỏ đô.`
+   > `Một phụ nữ tóc màu đen được cắt ngắn ngang cổ, mặc áo phông dài tay màu xanh dương, quần màu đen và đi giày thể thao màu đen.`
 
 ### Ví dụ 2 — Tiếng Anh (từ CUHK-PEDES)
 
@@ -438,18 +422,20 @@ Với mỗi thuộc tính hợp lệ thuộc `families` (`"color"` và/hoặc `"
 2. **Gắn kết & lọc (`recognize`, hướng `before_or_after` — duyệt tiến trước):**
    - `dark` là `color_modifier`, không đứng cạnh màu nên không tạo match; `hair` giữ nguyên.
    - `red` duyệt tiến qua `and` (được phép vì kế tiếp là `white` cũng là `color`) → cả `red` và `white` cùng gắn vào `shoes` → **loại cả hai (`multi_color`)**, giữ nguyên `"red and white shoes"`.
-   - `shoes` và `pants` là `ambiguous` → giữ nguyên danh từ, chỉ sửa màu của `pants`.
-   - `hooded sweatshirt` (`can_replace=0`, nhóm `hoodie`) được nhận diện đúng và thay bằng cụm phổ thông khác nhóm (loại trừ `jacket` do cặp `confusable: [jacket, hoodie]`).
+   - `shoes` và `pants` là `ambiguous` nên giữ nguyên danh từ. Màu quần vẫn hợp lệ.
+   - `hooded sweatshirt` (`can_replace=0`, nhóm `hoodie`) được nhận diện đúng. Loại áo và màu áo đều có thể thay.
 3. **Rút giá trị thay & viết lại (`seed=0`):**
-   - `black → white`, `hooded sweatshirt → tank top`, `black → purple`.
+   - Chọn màu áo và thay `black → white`.
 4. **Câu nhiễu đầu ra:**
-   > `A pedestrian with dark hair is wearing red and white shoes, a white tank top, and purple pants.`
+   > `A pedestrian with dark hair is wearing red and white shoes, a white hooded sweatshirt, and black pants.`
 
 ---
 
 ## 6. Kết quả thực nghiệm kiểm chứng & Mở rộng
 
-### Kết quả chạy thực tế trên 2 bộ dữ liệu khác ngôn ngữ (cùng 1 bộ code, không chỉnh sửa)
+Với mặc định `k=1`, `ratio=0.2` và `seed=0`, chương trình sửa 1.546 caption trên VN3K, mỗi caption đúng một thuộc tính.
+
+### Kết quả đối chứng với `mode="all"` trên hai bộ dữ liệu
 
 | Bộ dữ liệu | Ngôn ngữ | Tổng caption train | Sửa được | Tỷ lệ nhiễu (`ratio=0.2`) | Trung bình chỗ sửa / câu | Chi phí API |
 |---|---|---:|---:|---:|---:|---:|

@@ -1,0 +1,151 @@
+phrase	attr_type	group	is_ambiguous	can_replace	requires_color_word
+hoodie	top	hoodie	0	1	0
+sweatshirt	top	hoodie	0	1	0
+hooded sweatshirt	top	hoodie	0	0	0
+blazer	top	jacket	0	1	0
+coat	top	jacket	0	1	0
+jacket	top	jacket	0	1	0
+vest	top	jacket	0	0	0
+windbreaker	top	jacket	0	0	0
+blouse	top	shirt	0	1	0
+dress shirt	top	shirt	0	1	0
+shirt	top	shirt	0	1	0
+button-down shirt	top	shirt	0	0	0
+button-up shirt	top	shirt	0	0	0
+collared shirt	top	shirt	0	0	0
+camisole	top	sleeveless	0	1	0
+sleeveless top	top	sleeveless	0	1	0
+tank top	top	sleeveless	0	1	0
+tank	top	sleeveless	0	0	0
+cardigan	top	sweater	0	1	0
+pullover	top	sweater	0	1	0
+sweater	top	sweater	0	1	0
+knit sweater	top	sweater	0	0	0
+polo shirt	top	tshirt	0	1	0
+t-shirt	top	tshirt	0	1	0
+polo	top	tshirt	0	0	0
+tee shirt	top	tshirt	0	0	0
+top	top		1	0	0
+jeans	bottom	long_pants	0	1	0
+pants	bottom	long_pants	0	1	0
+trousers	bottom	long_pants	0	1	0
+leggings	bottom	long_pants	0	0	0
+slacks	bottom	long_pants	0	0	0
+sweatpants	bottom	long_pants	0	0	0
+shorts	bottom	shorts	0	1	0
+short pants	bottom	shorts	0	0	0
+dress	bottom	skirt_dress	0	1	0
+skirt	bottom	skirt_dress	0	1	0
+bottoms	bottom		1	0	0
+boots	footwear	boots	0	1	0
+dress shoes	footwear	dress_shoes	0	1	0
+heels	footwear	dress_shoes	0	1	0
+loafers	footwear	dress_shoes	0	1	0
+flats	footwear	dress_shoes	0	0	0
+leather dress shoes	footwear	dress_shoes	0	0	0
+oxfords	footwear	dress_shoes	0	0	0
+sandals	footwear	sandals	0	1	0
+strapped sandals	footwear	sandals	0	0	0
+flip-flops	footwear	slippers	0	1	0
+slides	footwear	slippers	0	1	0
+slippers	footwear	slippers	0	1	0
+clogs	footwear	slippers	0	0	0
+running shoes	footwear	sneakers	0	1	0
+sneakers	footwear	sneakers	0	1	0
+canvas shoes	footwear	sneakers	0	0	0
+sports shoes	footwear	sneakers	0	0	0
+trainers	footwear	sneakers	0	0	0
+footwear	footwear		1	0	0
+shoes	footwear		1	0	0
+backpack	bag	backpack	0	1	0
+rucksack	bag	backpack	0	0	0
+crossbody bag	bag	crossbody_bag	0	1	0
+messenger bag	bag	crossbody_bag	0	1	0
+shoulder bag	bag	crossbody_bag	0	1	0
+waist bag	bag	crossbody_bag	0	0	0
+handbag	bag	handbag	0	1	0
+purse	bag	handbag	0	1	0
+tote bag	bag	handbag	0	1	0
+tote	bag	handbag	0	0	0
+bag	bag		1	0	0
+beanie	hat	beanie	0	1	0
+knit hat	hat	beanie	0	1	0
+baseball cap	hat	cap	0	1	0
+cap	hat	cap	0	1	0
+peaked cap	hat	cap	0	0	0
+helmet	hat	helmet	0	1	0
+bucket hat	hat	sun_hat	0	1	0
+sun hat	hat	sun_hat	0	1	0
+wide-brimmed hat	hat	sun_hat	0	0	0
+hat	hat		1	0	0
+headwear	hat		1	0	0
+belt	accessory		1	0	0
+glasses	accessory		1	0	0
+mask	accessory		1	0	0
+scarf	accessory		1	0	0
+umbrella	accessory		1	0	0
+watch	accessory		1	0	0
+long sleeve	sleeve	long_sleeve	0	1	0
+long-sleeved	sleeve	long_sleeve	0	1	0
+long sleeves	sleeve	long_sleeve	0	0	0
+short sleeve	sleeve	short_sleeve	0	1	0
+short-sleeved	sleeve	short_sleeve	0	1	0
+short sleeves	sleeve	short_sleeve	0	0	0
+black	color	black	0	1	0
+blue	color	blue	0	1	0
+cyan	color	blue	0	0	0
+navy blue	color	blue	0	0	0
+sky blue	color	blue	0	0	0
+beige	color	brown_beige	0	1	0
+brown	color	brown_beige	0	1	0
+cream	color	brown_beige	0	0	0
+khaki	color	brown_beige	0	0	0
+tan	color	brown_beige	0	0	0
+gray	color	gray	0	1	0
+charcoal	color	gray	0	0	0
+silver	color	gray	0	0	0
+green	color	green	0	1	0
+dark green	color	green	0	0	0
+olive	color	green	0	0	0
+orange	color	orange	0	1	0
+pink	color	pink	0	1	0
+magenta	color	pink	0	0	0
+rose	color	pink	0	0	0
+purple	color	purple	0	1	0
+lavender	color	purple	0	0	0
+violet	color	purple	0	0	0
+red	color	red	0	1	0
+burgundy	color	red	0	0	0
+maroon	color	red	0	0	0
+white	color	white	0	1	0
+yellow	color	yellow	0	1	0
+gold	color	yellow	0	0	0
+background	part		1	0	0
+beard	part		1	0	0
+book	part		1	0	0
+buttons	part		1	0	0
+checks	part		1	0	0
+collar	part		1	0	0
+cuffs	part		1	0	0
+cup	part		1	0	0
+eyes	part		1	0	0
+face	part		1	0	0
+fingernails	part		1	0	0
+hair	part		1	0	0
+hands	part		1	0	0
+hem	part		1	0	0
+laces	part		1	0	0
+lips	part		1	0	0
+logo	part		1	0	0
+mustache	part		1	0	0
+phone	part		1	0	0
+plaid	part		1	0	0
+pockets	part		1	0	0
+polka dots	part		1	0	0
+print	part		1	0	0
+skin	part		1	0	0
+sole	part		1	0	0
+stripes	part		1	0	0
+sunglasses	part		1	0	0
+text	part		1	0	0
+zipper	part		1	0	0
